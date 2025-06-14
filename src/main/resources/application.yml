@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: vehicle-maintenance-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/vehicle_maintenance?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: 777580sqs
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # 自动创建/更新表结构
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  
+  security:
+    jwt:
+      # 使用更长的密钥（至少256位）
+      secret: myVeryLongSecretKeyForJWTTokenGenerationThatIsAtLeast256BitsLong1234567890
+      expiration: 86400000 # 24 hours
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.vehicle.maintenance: DEBUG
+    org.springframework.security: DEBUG
+    
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html 

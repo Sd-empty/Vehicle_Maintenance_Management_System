@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车辆维修管理系统 ER图预览</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .mermaid {
+            text-align: center;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>车辆维修管理系统 ER图</h1>
+        <div class="mermaid">
+erDiagram
+    USERS ||--o{ VEHICLES : owns
+    USERS ||--o| MECHANICS : is
+    USERS ||--o{ REPAIR_ORDERS : creates
+    USERS ||--o{ USER_FEEDBACK : gives
+    USERS ||--o{ OPERATION_LOGS : performs
+    
+    MECHANICS ||--o{ ORDER_MECHANICS : assigned_to
+    MECHANICS ||--o{ MATERIAL_RECORDS : records
+    MECHANICS ||--o{ REPAIR_PROGRESS : updates
+    
+    VEHICLES ||--o{ REPAIR_ORDERS : has
+    
+    REPAIR_ORDERS ||--o{ ORDER_MECHANICS : contains
+    REPAIR_ORDERS ||--o{ MATERIAL_RECORDS : uses
+    REPAIR_ORDERS ||--o{ REPAIR_PROGRESS : tracks
+    REPAIR_ORDERS ||--o| USER_FEEDBACK : receives
+    
+    USERS {
+        bigint id PK
+        string username UK
+        string password
+        string realName
+        string phone
+        string email
+        string role
+        timestamp createdAt
+        timestamp updatedAt
+    }
+    
+    MECHANICS {
+        bigint id PK
+        bigint userId FK
+        string workType
+        decimal hourlyRate
+        string status
+        decimal totalHours
+        decimal totalIncome
+    }
+    
+    VEHICLES {
+        bigint id PK
+        bigint userId FK
+        string licensePlate UK
+        string brand
+        string model
+        string color
+        string vin
+        string engineNumber
+        date purchaseDate
+        timestamp createdAt
+    }
+    
+    REPAIR_ORDERS {
+        bigint id PK
+        string orderNo UK
+        bigint vehicleId FK
+        bigint userId FK
+        text description
+        string status
+        decimal totalCost
+        decimal laborCost
+        decimal materialCost
+        decimal estimatedHours
+        decimal actualHours
+        timestamp createdAt
+        timestamp assignedAt
+        timestamp startedAt
+        timestamp completedAt
+    }
+    
+    ORDER_MECHANICS {
+        bigint id PK
+        bigint orderId FK
+        bigint mechanicId FK
+        timestamp assignedAt
+        string status
+        decimal workHours
+        decimal laborCost
+    }
+    
+    MATERIAL_RECORDS {
+        bigint id PK
+        bigint orderId FK
+        bigint mechanicId FK
+        string materialName
+        decimal quantity
+        string unit
+        decimal unitPrice
+        decimal totalPrice
+        timestamp createdAt
+    }
+    
+    REPAIR_PROGRESS {
+        bigint id PK
+        bigint orderId FK
+        bigint mechanicId FK
+        text progressDescription
+        int progressPercentage
+        timestamp createdAt
+    }
+    
+    USER_FEEDBACK {
+        bigint id PK
+        bigint orderId FK
+        bigint userId FK
+        int rating
+        text comment
+        string feedbackType
+        timestamp createdAt
+    }
+    
+    OPERATION_LOGS {
+        bigint id PK
+        bigint userId FK
+        string operationType
+        string targetTable
+        bigint targetId
+        json oldValue
+        json newValue
+        timestamp createdAt
+    }
+        </div>
+    </div>
+</body>
+</html> 
