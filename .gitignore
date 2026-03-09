@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local config ###
+# Do not commit local application properties containing secrets
+/src/main/resources/application.properties
+/target/classes/application.properties
